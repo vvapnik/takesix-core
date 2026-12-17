@@ -1,5 +1,6 @@
 import { BLOCK_SHAPES, BLOCK_TONES, LINK_DIRECTIONS, LINK_STYLES, MAX_BLOCKS_PER_LEVEL, SUPPORTED_MAJOR, TONE_COLOR_PATTERN } from './constants.js'
 import { flowIssues } from './flow.js'
+import { mediaProblem, mediaUrls } from './media.js'
 import { overlap, readArea, type Area } from './grid.js'
 import { buildIndex } from './tree-index.js'
 import type { TakeSixDocument } from './types.js'
@@ -28,6 +29,7 @@ export type IssueCode =
   | 'several-starts'
   | 'duplicate-journey-id'
   | 'unknown-step-target'
+  | 'media-link'
 
 export interface ValidationIssue {
   severity: IssueSeverity
@@ -165,6 +167,18 @@ export function validateDocument(input: unknown): ValidationResult {
       checkString(block, 'title', bp, true)
       checkString(block, 'description', bp, false)
       checkString(block, 'details', bp, false)
+      if (typeof block.details === 'string') {
+        for (const url of mediaUrls(block.details)) {
+          const problem = mediaProblem(url)
+          if (problem === 'unsafe') {
+            add('warning', 'media-link', `${bp}/details`,
+              `Media "${url}" is not shown: use an https: URL, a path relative to the diagram (./media/demo.mp4) or a data: URL of a video or a picture`)
+          } else if (problem === 'unknown') {
+            add('warning', 'media-link', `${bp}/details`,
+              `Media "${url}" is neither a video (.mp4, .webm, .mov…), a picture (.png, .jpg, .svg…) nor a YouTube, Vimeo or Loom link; readers show it as a plain link`)
+          }
+        }
+      }
       checkString(block, 'icon', bp, false)
       if (typeof block.icon === 'string' && block.icon.trim().startsWith('<')) {
         const svg = block.icon.trim()
