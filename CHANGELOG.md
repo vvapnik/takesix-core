@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/vvapnik/takesix-core/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* **validate:** videos and pictures in details ([1d0b37c](https://github.com/vvapnik/takesix-core/commit/1d0b37ce02d48c3d01588f8cad968b96b966f134))
+* **validate:** warn about media lines in details that show nothing ([288003d](https://github.com/vvapnik/takesix-core/commit/288003d74a5a18ac94fa01c1499a00eb4a95e5ae))
+
 ## [1.2.0](https://github.com/vvapnik/takesix-core/compare/v1.1.0...v1.2.0) (2026-11-21)
 
 
