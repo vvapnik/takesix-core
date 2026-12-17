@@ -85,6 +85,37 @@ level would compete with the blocks below it. Where such text seems needed:
 `details` is a small Markdown subset: headings, paragraphs, `-` and `1.`
 lists, `code`, **bold**, *italic*, fenced code and `https` links.
 
+### Videos and pictures
+
+A line of `details` that holds only `![caption](url)` shows a video, a
+picture or a video player across the width of the text, with the caption
+under it. The document holds the link, never the file. What it shows depends
+on the URL:
+
+| URL | Shows |
+|---|---|
+| a path ending in `.mp4`, `.m4v`, `.webm`, `.ogv` or `.mov` | a video with player controls |
+| a path ending in `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif` or `.svg` | a picture |
+| a YouTube, Vimeo or Loom video page | that site's player (YouTube without cookies) |
+| `data:video/…;base64,…` or `data:image/…;base64,…` | the video or picture inside the URL |
+
+The path is either an `https:` URL or **relative to the document**: a path
+like `./media/demo.mp4` loads from the folder of the `.takesix.json` file, so
+a diagram and its media travel together in a repository or a docs folder. A
+path with spaces goes in angle brackets: `![Demo](<media/my demo.mp4>)`.
+Other schemes (`http:`, `javascript:`, `file:`…) show nothing. A line inside
+other text or inside a code block stays text.
+
+```markdown
+Assembly takes four minutes:
+
+![Assembly, top view](./media/assembly.mp4)
+```
+
+Readers show a line whose media cannot load as a short note with a link
+instead of an empty player. `takesix build` copies relative media next to
+the HTML page it writes, or puts them into it with `--inline-media`.
+
 **Ids are permanent.** Links, comments and collaborative editing refer to
 blocks by id, so tools must never rename or reuse an id. Any non-empty string
 works; short readable slugs (`"orders-db"`) are easiest to hand-edit.
@@ -183,6 +214,9 @@ Warnings (the document is accepted):
   as the default (`forward`, `solid`, `process`, `neutral`) and editors keep
   the original value;
 - link between blocks of different levels: it is never drawn (see above);
+- a media line in `details` that shows nothing: a URL that is not `https:`,
+  relative or a `data:` video or picture, or one that is neither a video, a
+  picture nor a video site (see [Videos and pictures](#videos-and-pictures));
 - flowchart advice (see [Flowcharts](#flowcharts)): a `decision` without 2–3
   exits on its level, or with an exit that has no `label`; more than one
   start on a level (a `terminator` no link leads into).

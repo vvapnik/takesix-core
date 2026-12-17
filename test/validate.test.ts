@@ -213,3 +213,25 @@ describe('flowchart warnings', () => {
       .toEqual([['warning', 'several-starts', '/blocks/1/children']])
   })
 })
+
+describe('media in details', () => {
+  const withDetails = (details: string) => ({ takesix: '1.2', title: 'T', blocks: [{ id: 'a', title: 'A', at: 'A1', details }] })
+
+  it('accepts videos, pictures, video sites and data URLs', () => {
+    const details = [
+      '![Demo](./media/demo.mp4)', '![](shot.png?v=2)', '![Talk](https://youtu.be/dQw4w9WgXcQ)',
+      '![](https://player.vimeo.com/video/1)', '![](data:video/mp4;base64,AAAA)', '![](<my clip.webm>)',
+    ].join('\n\n')
+    expect(codes(withDetails(details))).toEqual([])
+  })
+
+  it('warns about media that shows nothing', () => {
+    expect(codes(withDetails('![x](http://example.com/a.mp4)'))).toEqual(['media-link'])
+    expect(codes(withDetails('![x](https://example.com/page)'))).toEqual(['media-link'])
+    expect(codes(withDetails('![x](data:text/html;base64,AAAA)'))).toEqual(['media-link'])
+  })
+
+  it('ignores media in code and inside a line of text', () => {
+    expect(codes(withDetails('```\n![x](page)\n```\n\nSee ![x](page)'))).toEqual([])
+  })
+})

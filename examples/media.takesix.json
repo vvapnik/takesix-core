@@ -1,0 +1,21 @@
+{
+  "$schema": "https://takesix.vapnik.de/schema/takesix-1.2.schema.json",
+  "takesix": "1.2",
+  "title": "Sensor node",
+  "description": "Text blocks with a video and a picture next to the diagram, in ./media",
+  "blocks": [
+    {
+      "id": "board", "at": "A1:C2", "icon": "🔌", "title": "The board",
+      "description": "Microcontroller, connectors, pin header",
+      "details": "One board per node. The connectors on the right take the bus in and out.\n\n![The board from above](./media/board.svg)\n\n- **MCU** runs the firmware\n- **Pin header** is for programming only"
+    },
+    {
+      "id": "assembly", "at": "D1:F2", "icon": "🎬", "title": "Assembly",
+      "description": "Four steps, a few minutes",
+      "details": "Watch the whole assembly first, then follow the steps.\n\n![Assembly, top view](./media/assembly.mp4)\n\n1. Solder the header\n2. Plug in the sensor\n3. Close the case\n4. Connect the bus"
+    }
+  ],
+  "links": [
+    { "id": "l1", "from": "board", "to": "assembly" }
+  ]
+}
