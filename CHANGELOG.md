@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/vvapnik/takesix-core/compare/v1.3.0...v1.4.0) (2026-12-19)
+
+
+### Features
+
+* **format:** drawings over a whole block with figure, format 1.3 ([2473134](https://github.com/vvapnik/takesix-core/commit/2473134b4b244a3dcce991cdc78655be388f41d7))
+* **format:** drawings over a whole block with figure, format 1.3 ([a688376](https://github.com/vvapnik/takesix-core/commit/a688376c5538530e80a189c24a021203d4880e3f))
+
 ## [1.3.0](https://github.com/vvapnik/takesix-core/compare/v1.2.0...v1.3.0) (2026-12-17)
 
 
