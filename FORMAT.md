@@ -1,4 +1,4 @@
-# takesix format 1.2
+# takesix format 1.3
 
 A takesix document describes a diagram as a tree of **blocks**. One screen
 shows one level of the tree, and **a level never holds more than 6 blocks**.
@@ -6,7 +6,7 @@ Opening a block shows its children, again at most 6, or, for a block with
 text instead of children, that text. **Links** connect blocks of one level.
 
 The format is plain JSON. A machine-readable definition lives in
-[`schema/takesix-1.2.schema.json`](schema/takesix-1.2.schema.json). Some rules
+[`schema/takesix-1.3.schema.json`](schema/takesix-1.3.schema.json). Some rules
 cannot be expressed in JSON Schema (unique ids, link endpoints, journey step
 targets, blocks that overlap); those are
 listed below and checked by `validateDocument()` in `@takesix/core`.
@@ -15,7 +15,7 @@ listed below and checked by `validateDocument()` in `@takesix/core`.
 
 ```json
 {
-  "$schema": "https://takesix.vapnik.de/schema/takesix-1.2.schema.json",
+  "$schema": "https://takesix.vapnik.de/schema/takesix-1.3.schema.json",
   "takesix": "1.1",
   "title": "Online shop",
   "blocks": [
@@ -43,7 +43,7 @@ listed below and checked by `validateDocument()` in `@takesix/core`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `takesix` | string | yes | Format version, `"1.2"`. |
+| `takesix` | string | yes | Format version, `"1.3"`. |
 | `title` | string | yes | Non-empty. |
 | `blocks` | Block[] | yes | Top level, at most 6. |
 | `links` | Link[] | | All links of the document. |
@@ -62,6 +62,7 @@ listed below and checked by `validateDocument()` in `@takesix/core`.
 | `description` | string | | Short plain text shown on the card and in the header of the opened block. |
 | `details` | string | | Long Markdown text the block opens into. Never together with `children`. |
 | `icon` | string | | An emoji, a single character, or an inline SVG drawing (`"<svg viewBox=…>…</svg>"`). The SVG is shown as an image: no scripts, no external files. |
+| `figure` | string | | A drawing that fills the card: one inline SVG, see [Figures](#figures). Since 1.3. |
 | `shape` | string | | Flowchart symbol, see [Flowcharts](#flowcharts). Defaults to `"process"`, a plain card. |
 | `tone` | string | | Colour by meaning, or a colour of your own; see [Tone](#tone). Defaults to `"neutral"`. Since 1.1. |
 | `children` | Block[] | | At most 6. Never together with `details`. |
@@ -115,6 +116,40 @@ Assembly takes four minutes:
 Readers show a line whose media cannot load as a short note with a link
 instead of an empty player. `takesix build` copies relative media next to
 the HTML page it writes, or puts them into it with `--inline-media`.
+
+### Figures
+
+`figure` is a drawing in place of the card's text: a device, a floor plan, a
+screen, a small chart, a map. It is one inline SVG,
+`"<svg viewBox='0 0 320 180'>…</svg>"`, and fills a block of any size,
+keeping its proportions (`icon` stays the small mark beside a title; a block
+may have both, and then the icon shows where the block's title does: in the
+caption and in the header of the opened block).
+
+- The card shows the drawing with one line under it: the block's `title`,
+  as much of its `description` as fits, and what the block opens into. A
+  block one column wide or one row tall shows the drawing alone, its title
+  and description in the tooltip.
+- The block opens like any other, into its `children` or `details`.
+- A block with a `figure` is drawn as a plain card, also when it has a
+  `shape`.
+
+The SVG is shown as an image, so it is strict XML and holds everything it
+shows. A `figure` is an error when it:
+
+- is not one `<svg>` element with a `viewBox` of four numbers (`xmlns` may
+  be left out);
+- is not well-formed XML: a tag left open, an attribute without quotes, a
+  bare `&` or an HTML entity such as `&nbsp;`. An image with such a mistake
+  shows nothing;
+- has `<script>`, an event handler (`onclick`, `onload`…) or an address
+  outside the drawing: `href`, `url(…)` and `@import` may point only to
+  `#ids` inside it and to `data:` pictures;
+- is longer than 16,384 characters.
+
+`currentColor` is black in an image. For a drawing that follows the viewer's
+light and dark theme use a `<style>` with `@media (prefers-color-scheme: dark)`
+inside it, or colours that read on both.
 
 **Ids are permanent.** Links, comments and collaborative editing refer to
 blocks by id, so tools must never rename or reuse an id. Any non-empty string
@@ -204,6 +239,7 @@ Errors (the document is rejected):
   number;
 - link from a block to itself;
 - `direction`, `style`, `shape` or `tone` that is not a string;
+- `figure` that cannot be shown (see [Figures](#figures));
 - version with a major number other than `1`.
 
 Warnings (the document is accepted):
@@ -372,6 +408,7 @@ open a 1.x document (it will warn about the new fields and values).
 
 | Version | Adds |
 |---|---|
+| 1.3 | `figure` on blocks |
 | 1.2 | `journeys` |
 | 1.1 | `tone` on blocks |
 | 1.0 | the first release |

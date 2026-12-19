@@ -1,4 +1,5 @@
 import { BLOCK_SHAPES, BLOCK_TONES, LINK_DIRECTIONS, LINK_STYLES, MAX_BLOCKS_PER_LEVEL, SUPPORTED_MAJOR, TONE_COLOR_PATTERN } from './constants.js'
+import { figureProblems } from './figure.js'
 import { flowIssues } from './flow.js'
 import { mediaProblem, mediaUrls } from './media.js'
 import { overlap, readArea, type Area } from './grid.js'
@@ -48,7 +49,7 @@ export interface ValidationResult {
 const DOCUMENT_FIELDS = ['takesix', '$schema', 'title', 'description', 'blocks', 'links', 'journeys', 'meta']
 const JOURNEY_FIELDS = ['id', 'title', 'description', 'steps', 'meta']
 const STEP_FIELDS = ['in', 'at', 'label', 'duration', 'notes', 'meta']
-const BLOCK_FIELDS = ['id', 'title', 'description', 'details', 'icon', 'shape', 'tone', 'at', 'children', 'meta']
+const BLOCK_FIELDS = ['id', 'title', 'description', 'details', 'icon', 'figure', 'shape', 'tone', 'at', 'children', 'meta']
 const LINK_FIELDS = ['id', 'from', 'to', 'label', 'description', 'direction', 'style', 'meta']
 
 type Obj = Record<string, unknown>
@@ -185,6 +186,10 @@ export function validateDocument(input: unknown): ValidationResult {
         if (!svg.startsWith('<svg') || !svg.endsWith('</svg>')) {
           error('invalid-value', `${bp}/icon`, '"icon" markup must be one <svg>…</svg> element')
         }
+      }
+      checkString(block, 'figure', bp, false)
+      if (typeof block.figure === 'string') {
+        for (const problem of figureProblems(block.figure)) error('invalid-value', `${bp}/figure`, `"figure" ${problem}`)
       }
       checkKnown(block, 'shape', BLOCK_SHAPES, bp)
       // A tone is a name or a colour of the block's own

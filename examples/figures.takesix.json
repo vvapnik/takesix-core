@@ -1,0 +1,69 @@
+{
+  "$schema": "https://takesix.vapnik.de/schema/takesix-1.3.schema.json",
+  "takesix": "1.3",
+  "title": "Greenhouse watering",
+  "description": "Drawings in blocks of every size: a plan, a chart, a screen, the wiring",
+  "blocks": [
+    {
+      "id": "plan",
+      "at": "A1:D4",
+      "title": "Floor plan",
+      "description": "Two beds, one tank, a pump",
+      "figure": "<svg viewBox='0 0 360 200'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><rect class='l' x='12' y='12' width='336' height='176' rx='6'/><path d='M160 188h40' stroke='#f5a524' stroke-width='5'/><text class='s' x='180' y='180' text-anchor='middle'>door</text><defs><g id='p'><circle r='7' fill='#30a46c'/><circle r='3' fill='#86efac'/></g></defs><rect x='28' y='30' width='130' height='52' rx='5' fill='#a16207' opacity='.35'/><use href='#p' x='48' y='62'/><use href='#p' x='78' y='62'/><use href='#p' x='108' y='62'/><use href='#p' x='138' y='62'/><text class='t' x='36' y='46'>Bed 1 · tomatoes</text><rect x='202' y='30' width='130' height='52' rx='5' fill='#a16207' opacity='.35'/><use href='#p' x='222' y='62'/><use href='#p' x='252' y='62'/><use href='#p' x='282' y='62'/><use href='#p' x='312' y='62'/><text class='t' x='210' y='46'>Bed 2 · peppers</text><rect x='28' y='122' width='100' height='48' rx='5' fill='#3d6aff' opacity='.25'/><text class='t' x='78' y='150' text-anchor='middle'>Tank 200 l</text><path d='M78 122V102H267V82M93 102V82' stroke='#3d6aff' stroke-width='3' fill='none'/><circle cx='180' cy='102' r='9' fill='#3d6aff'/><path d='M176 97l9 5-9 5z' fill='#fff'/><rect class='b' x='250' y='122' width='82' height='48' rx='5'/><text class='t' x='291' y='150' text-anchor='middle'>Controller</text><path d='M291 122V90M291 112H150V88' stroke='#f5a524' stroke-width='1.5' stroke-dasharray='4 3' fill='none'/><circle cx='291' cy='88' r='4' fill='#f5a524'/><circle cx='150' cy='86' r='4' fill='#f5a524'/></svg>",
+      "children": [
+        {
+          "id": "bed-1",
+          "at": "A2:C3",
+          "icon": "🍅",
+          "title": "Bed 1",
+          "description": "Four tomato plants, 20 minutes a day"
+        },
+        {
+          "id": "bed-2",
+          "at": "D2:F3",
+          "icon": "🌶",
+          "title": "Bed 2",
+          "description": "Four pepper plants, 12 minutes a day"
+        }
+      ]
+    },
+    {
+      "id": "moisture",
+      "at": "E1:F2",
+      "title": "Moisture",
+      "description": "One week",
+      "figure": "<svg viewBox='0 0 160 100'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><rect x='20' y='30' width='132' height='28' fill='#30a46c' opacity='.18'/><path class='l' d='M20 10V84H152' stroke-width='1'/><path d='M20 34L52 56L56 32L96 62L100 33L136 57L140 34L152 40' stroke='#3d6aff' stroke-width='2.5' fill='none' stroke-linejoin='round'/><text class='s' x='24' y='26'>60 %</text><text class='s' x='24' y='70'>40 %</text><text class='s' x='20' y='96'>Mon</text><text class='s' x='152' y='96' text-anchor='end'>Sun</text></svg>",
+      "details": "The soil dries to about 40 % in a day and a half; watering brings it back to 60 %. The green band is where tomatoes do best."
+    },
+    {
+      "id": "screen",
+      "at": "E3:F4",
+      "title": "Screen",
+      "description": "On the door",
+      "figure": "<svg viewBox='0 0 160 100'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><rect x='10' y='6' width='140' height='88' rx='8' fill='#1e293b' stroke='#64748b' stroke-width='2'/><g font-family='sans-serif' fill='#e2e8f0'><text x='22' y='26' font-size='10'>Greenhouse</text><text x='22' y='56' font-size='24' font-weight='700'>24.5°</text></g><circle cx='136' cy='22' r='4' fill='#30a46c'/><rect x='22' y='68' width='76' height='6' rx='3' fill='#475569'/><rect x='22' y='68' width='44' height='6' rx='3' fill='#3d6aff'/><rect x='106' y='62' width='32' height='18' rx='5' fill='#3d6aff'/><text x='122' y='75' font-size='10' font-family='sans-serif' fill='#fff' text-anchor='middle'>Water</text></svg>"
+    },
+    {
+      "id": "wiring",
+      "at": "A5:D6",
+      "icon": "🔌",
+      "title": "Wiring",
+      "description": "The sensor in, the pump out",
+      "figure": "<svg viewBox='0 0 400 100'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><defs><g id='w' fill='none' stroke-width='3'><path stroke='#e5484d' d='M0 0h50'/><path stroke='#8e8e93' d='M0 14h50'/><path stroke='#f5a524' d='M0 28h50'/></g></defs><rect class='b' x='10' y='20' width='90' height='60' rx='6'/><text class='t' x='55' y='46' text-anchor='middle'>Sensor</text><text class='s' x='55' y='62' text-anchor='middle'>moisture</text><use href='#w' x='100' y='36'/><rect x='150' y='10' width='100' height='80' rx='6' fill='#2f6f4f'/><rect x='178' y='28' width='44' height='34' rx='3' fill='#111827'/><text x='200' y='49' font-size='11' font-family='sans-serif' fill='#fff' text-anchor='middle'>MCU</text><text x='200' y='80' font-size='9' font-family='sans-serif' fill='#d1fae5' text-anchor='middle'>controller</text><use href='#w' x='250' y='36'/><rect class='b' x='300' y='20' width='90' height='60' rx='6'/><text class='t' x='345' y='46' text-anchor='middle'>Relay</text><text class='s' x='345' y='62' text-anchor='middle'>12 V pump</text></svg>",
+      "details": "- **Red** 3.3 V\n- **Grey** ground\n- **Orange** signal\n\nThe pump has its own 12 V supply behind the relay."
+    },
+    {
+      "id": "pump",
+      "at": "E5:E6",
+      "title": "Pump",
+      "description": "12 V, 4 l a minute",
+      "figure": "<svg viewBox='0 0 48 48'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><circle class='l' cx='24' cy='24' r='16'/><path d='M18 15l15 9-15 9z' fill='#3d6aff'/><path class='l' d='M2 24h6M40 24h6'/></svg>"
+    },
+    {
+      "id": "valve",
+      "at": "F5:F6",
+      "title": "Valve",
+      "description": "Closed without power",
+      "figure": "<svg viewBox='0 0 48 48'><style>.l{stroke:#475569;fill:none;stroke-width:2}.t{fill:#334155;font:600 12px sans-serif}.s{fill:#64748b;font:10px sans-serif}.b{fill:#e2e8f0}@media (prefers-color-scheme:dark){.l{stroke:#94a3b8}.t{fill:#e2e8f0}.s{fill:#94a3b8}.b{fill:#334155}}</style><path d='M8 16v20l16-10 16 10V16L24 26z' fill='#30a46c'/><path class='l' d='M24 26V10M16 10h16'/></svg>"
+    }
+  ]
+}

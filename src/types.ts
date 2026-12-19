@@ -32,8 +32,13 @@ export interface Block {
    * of child blocks, so it never has `children` too.
    */
   details?: string
-  /** An emoji or a single character. */
+  /** An emoji, a single character or a small inline SVG, beside the title. */
   icon?: string
+  /**
+   * A drawing that fills the card, whatever its size: one inline SVG with a
+   * `viewBox`, shown as an image. The title becomes its caption.
+   */
+  figure?: string
   /** Flowchart symbol. Defaults to `'process'`, a plain card. */
   shape?: BlockShape
   /** Colour by meaning, or a hex colour of your own. Defaults to `'neutral'`. */
@@ -105,7 +110,7 @@ export interface Journey {
 }
 
 export interface TakeSixDocument {
-  /** Format version, `"1.2"`. */
+  /** Format version, `"1.3"`. */
   takesix: string
   /** Optional JSON Schema reference for editors. */
   $schema?: string
